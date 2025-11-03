@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的房子真漂亮</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft JhengHei', '微軟正黑體', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .upload-section {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .upload-area {
+            border: 2px dashed #3498db;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .upload-area:hover {
+            background-color: #e8f4fc;
+        }
+        
+        .upload-icon {
+            font-size: 48px;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .upload-text {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .camera-btn, .upload-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .camera-btn:hover, .upload-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .voice-section {
+            text-align: center;
+            margin: 25px 0;
+            padding: 15px;
+            background-color: #fff9e6;
+            border-radius: 8px;
+        }
+        
+        .voice-text {
+            font-size: 1.4rem;
+            color: #e67e22;
+            cursor: pointer;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s;
+        }
+        
+        .voice-text:hover {
+            background-color: #ffeaa7;
+            transform: scale(1.05);
+        }
+        
+        .voice-controls {
+            margin-top: 15px;
+        }
+        
+        .voice-controls label {
+            margin-right: 10px;
+            color: #7f8c8d;
+        }
+        
+        .voice-controls input {
+            width: 150px;
+        }
+        
+        .gallery-section {
+            margin-top: 40px;
+        }
+        
+        .gallery-title {
+            text-align: center;
+            font-size: 1.6rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .gallery-info {
+            padding: 15px;
+        }
+        
+        .gallery-likes {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .like-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #bdc3c7;
+            transition: color 0.3s;
+        }
+        
+        .like-btn:hover, .like-btn.liked {
+            color: #e74c3c;
+        }
+        
+        .like-count {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>我的房子真漂亮</h1>
+            <p class="subtitle">分享您的美麗家園，欣賞他人精彩作品</p>
+        </header>
+        
+        <section class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📷</div>
+                <p class="upload-text">點擊上傳或拍攝您的房子照片</p>
+                <input type="file" id="fileInput" accept="image/*" class="hidden">
+                <input type="file" id="cameraInput" accept="image/*" capture="camera" class="hidden">
+                <button class="camera-btn" id="cameraBtn">拍攝照片</button>
+                <button class="upload-btn" id="uploadBtn">上傳照片</button>
+            </div>
+            <div id="preview" class="hidden"></div>
+        </section>
+        
+        <section class="voice-section">
+            <div class="voice-text" id="voiceText">我的房子真漂亮!</div>
+            <div class="voice-controls">
+                <label for="speedControl">語速:</label>
+                <input type="range" id="speedControl" min="0.5" max="2" step="0.1" value="1">
+            </div>
+        </section>
+        
+        <section class="gallery-section">
+            <h2 class="gallery-title">欣賞其他人的作品</h2>
+            <div class="gallery" id="gallery">
+                <!-- 圖片會由JavaScript動態載入 -->
+            </div>
+        </section>
+        
+        <footer>
+            <p>© 2023 我的房子真漂亮 - 分享您的美麗家園</p>
+        </footer>
+    </div>
+
+    <script>
+        // 語音播放功能
+        const voiceText = document.getElementById('voiceText');
+        const speedControl = document.getElementById('speedControl');
+        
+        // 使用Web Speech API生成語音
+        function speakText() {
+            // 檢查瀏覽器是否支援語音合成
+            if ('speechSynthesis' in window) {
+                // 停止任何正在播放的語音
+                window.speechSynthesis.cancel();
+                
+                // 創建新的語音實例
+                const utterance = new SpeechSynthesisUtterance(voiceText.textContent);
+                
+                // 設定語音屬性
+                utterance.lang = 'zh-TW'; // 設定為繁體中文
+                utterance.rate = speedControl.value; // 設定語速
+                utterance.pitch = 1.2; // 設定音調（女生聲線）
+                
+                // 播放語音
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('抱歉，您的瀏覽器不支援語音合成功能。');
+            }
+        }
+        
+        // 點擊文字播放語音
+        voiceText.addEventListener('click', speakText);
+        
+        // 圖片資料
+        const imageUrls = [
+            'https://pic.nximg.cn/pic/20200510/28365289_184200137000_4.jpg',
+            'https://img95.699pic.com/xsj/0t/83/ag.jpg!/fw/700/watermark/url/L3hzai93YXRlcl9kZXRhaWwyLnBuZw/align/southeast',
+            'https://png.pngtree.com/png-clipart/20240522/original/pngtree-minimalist-cartoon-house-illustration-png-image_15152659.png',
+            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQa9h67r_LNxTzp5E61wREmPugx7bXWIycexA&s'
+        ];
+        
+        // 初始化點讚數
+        const likes = [15, 23, 8, 31];
+        
+        // 載入圖片到畫廊
+        const gallery = document.getElementById('gallery');
+        
+        imageUrls.forEach((url, index) => {
+            const galleryItem = document.createElement('div');
+            galleryItem.className = 'gallery-item';
+            
+            galleryItem.innerHTML = `
+                <img src="${url}" alt="房子照片 ${index + 1}" class="gallery-img">
+                <div class="gallery-info">
+                    <div class="gallery-likes">
+                        <button class="like-btn" data-index="${index}">❤</button>
+                        <span class="like-count" id="likeCount${index}">${likes[index]} 個讚</span>
+                    </div>
+                </div>
+            `;
+            
+            gallery.appendChild(galleryItem);
+        });
+        
+        // 點讚功能
+        document.querySelectorAll('.like-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const index = this.getAttribute('data-index');
+                const likeCount = document.getElementById(`likeCount${index}`);
+                
+                if (this.classList.contains('liked')) {
+                    // 取消點讚
+                    likes[index]--;
+                    this.classList.remove('liked');
+                } else {
+                    // 點讚
+                    likes[index]++;
+                    this.classList.add('liked');
+                }
+                
+                likeCount.textContent = `${likes[index]} 個讚`;
+            });
+        });
+        
+        // 照片上傳功能
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const cameraInput = document.getElementById('cameraInput');
+        const cameraBtn = document.getElementById('cameraBtn');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const preview = document.getElementById('preview');
+        
+        // 上傳按鈕點擊
+        uploadBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        // 相機按鈕點擊
+        cameraBtn.addEventListener('click', () => {
+            cameraInput.click();
+        });
+        
+        // 處理檔案選擇
+        fileInput.addEventListener('change', handleFileSelect);
+        cameraInput.addEventListener('change', handleFileSelect);
+        
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    // 顯示預覽
+                    preview.innerHTML = `
+                        <h3>您的照片預覽:</h3>
+                        <img src="${e.target.result}" alt="上傳的房屋照片" style="max-width: 100%; border-radius: 8px; margin-top: 10px;">
+                        <p style="margin-top: 10px; color: #27ae60;">照片上傳成功！感謝分享。</p>
+                    `;
+                    preview.classList.remove('hidden');
+                    
+                    // 播放語音
+                    speakText();
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // 拖放上傳功能
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = '#e8f4fc';
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.backgroundColor = '';
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = '';
+            
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    // 顯示預覽
+                    preview.innerHTML = `
+                        <h3>您的照片預覽:</h3>
+                        <img src="${e.target.result}" alt="上傳的房屋照片" style="max-width: 100%; border-radius: 8px; margin-top: 10px;">
+                        <p style="margin-top: 10px; color: #27ae60;">照片上傳成功！感謝分享。</p>
+                    `;
+                    preview.classList.remove('hidden');
+                    
+                    // 播放語音
+                    speakText();
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
